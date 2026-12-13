@@ -1,0 +1,27 @@
+[package]
+name = "kyynotch-native"
+version = "0.1.0"
+edition = "2021"
+description = "Kyynotch native overlay for Windows and Linux"
+license = "MIT"
+
+[dependencies]
+eframe = { version = "0.37", default-features = false, features = [
+    "glow",
+    "default_fonts",
+    "x11",
+    "wayland",
+] }
+egui = "0.37"
+chrono = { version = "0.4", default-features = true }
+sysinfo = { version = "0.40.4", default-features = false, features = ["system", "disk"] }
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "abort"
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_System_Power"] }
